@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A transparent social experiment about generosity, trust and the internet. Would you give €1 to a stranger?">
+  <meta name="theme-color" content="#111111">
+  <title>THE €1 EXPERIMENT — Would you give €1 to a stranger?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #f5f4f0;
+      --muted: #a9a9a4;
+      --line: rgba(255,255,255,.16);
+      --silver: #c5c8cb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: #fff;
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+    nav { display: flex; gap: 25px; font-size: 12px; color: #c8c8c4; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: white; }
+    .hero {
+      min-height: 690px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 90px 0 100px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(196,199,202,.13), transparent 34%),
+        linear-gradient(180deg, #111 0%, #171717 100%);
+    }
+    .eyebrow {
+      color: var(--silver);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    h1 {
+      max-width: 900px;
+      margin: 24px auto 18px;
+      font-size: clamp(44px, 8vw, 94px);
+      line-height: .98;
+      letter-spacing: -.075em;
+      font-weight: 800;
+    }
+    h1 span { color: var(--silver); }
+    .sub {
+      max-width: 570px;
+      margin: 0 auto;
+      color: #c3c3bf;
+      font-size: clamp(15px, 2vw, 18px);
+    }
+    .coin {
+      width: 112px; height: 112px; border-radius: 50%;
+      margin: 42px auto 32px;
+      display: grid; place-items: center;
+      color: #252525;
+      font-size: 40px; font-weight: 700;
+      background: radial-gradient(circle at 32% 28%, #fff, #c4c7ca 46%, #777d82 100%);
+      box-shadow: 0 0 70px rgba(205,210,215,.12), inset 0 0 0 5px rgba(255,255,255,.25);
+    }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 25px; border-radius: 2px;
+      background: #f5f4f0; color: #111; text-decoration: none;
+      font-size: 12px; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; border: 0; cursor: pointer;
+    }
+    .button:hover { background: #d8d8d2; }
+    .note { margin-top: 13px; color: #8e8e89; font-size: 11px; }
+    section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-label { color: var(--silver); text-transform: uppercase; letter-spacing: .18em; font-size: 10px; font-weight: 700; }
+    h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.055em; margin: 18px 0 22px; }
+    .lead { max-width: 690px; color: #c4c4bf; font-size: 17px; }
+    .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: start; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+    .step { border: 1px solid var(--line); padding: 25px; min-height: 180px; }
+    .step-num { color: var(--silver); font-size: 11px; letter-spacing: .15em; }
+    .step h3 { font-size: 17px; margin: 24px 0 8px; }
+    .step p { color: #aaa; font-size: 13px; margin: 0; }
+    .transparency { background: var(--paper); color: var(--ink); }
+    .transparency .section-label { color: #666; }
+    .transparency .lead { color: #555; }
+    .transparency .disclosure { border-left: 2px solid #111; padding: 4px 0 4px 20px; margin-top: 28px; max-width: 720px; }
+    .transparency .disclosure p { margin: 0; color: #333; font-size: 14px; }
+    .goal { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
+    .goal strong { font-size: clamp(46px, 8vw, 78px); letter-spacing: -.07em; line-height: 1; }
+    .goal span { color: #666; font-size: 13px; }
+    .final { text-align: center; }
+    .final .lead { margin: 0 auto 30px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #888; font-size: 11px; }
+    footer .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .small-links { display: flex; gap: 18px; }
+    .small-links a { color: #aaa; text-decoration: none; }
+    @media (max-width: 700px) {
+      nav { gap: 12px; font-size: 10px; }
+      .hero { min-height: 620px; }
+      section { padding: 72px 0; }
+      .two-col { grid-template-columns: 1fr; gap: 25px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .coin { width: 90px; height: 90px; font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">THE €1 EXPERIMENT</div>
+    <nav aria-label="Main navigation">
+      <a href="#experiment">THE EXPERIMENT</a>
+      <a href="#how">HOW IT WORKS</a>
+      <a href="#transparency">TRANSPARENCY</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:0">
+      <div class="wrap">
+        <div class="eyebrow">A small question. A worldwide experiment.</div>
+        <h1>WOULD YOU GIVE<br><span>€1 TO A STRANGER?</span></h1>
+        <p class="sub">What can happen when thousands of people make one tiny, voluntary decision?</p>
+        <div class="coin" aria-hidden="true">€1</div>
+        <a class="button" href="#experiment">Discover the experiment</a>
+        <div class="note">No pressure. No reward. Just a question.</div>
+      </div>
+    </section>
+
+    <section id="experiment">
+      <div class="wrap two-col">
+        <div>
+          <div class="section-label">01 / The experiment</div>
+          <h2>One euro.<br>One decision.</h2>
+        </div>
+        <div>
+          <p class="lead">This is an independent social experiment exploring generosity, trust and what people are willing to do for someone they have never met.</p>
+          <p class="lead">The target is €10,000, collected through voluntary contributions. You can take part, share the project, or simply leave with the question.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-label">02 / How it works</div>
+        <h2>It's your choice.</h2>
+        <p class="lead">There is no obligation to contribute. Participation is entirely voluntary.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">STEP 01</div>
+            <h3>Understand</h3>
+            <p>Read what the experiment is, who runs it and where the money goes.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">STEP 02</div>
+            <h3>Decide</h3>
+            <p>Choose whether you want to make a voluntary contribution of €1.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">STEP 03</div>
+            <h3>Share or leave</h3>
+            <p>Share the question with others, or simply move on. Both are fine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="transparency" class="transparency">
+      <div class="wrap">
+        <div class="section-label">03 / Transparency</div>
+        <h2>Know what you're supporting.</h2>
+        <p class="lead">This is not a charity, and contributions are not tax-deductible donations. The funds raised are intended as personal income for the individual running the experiment, subject to applicable fees, taxes and legal obligations.</p>
+        <div class="disclosure">
+          <p>The project is publicly anonymous, but the payment provider will receive the creator's verified identity where required. No payment facility is active yet. Contributions will only be accepted after the payment provider has approved the model and the required legal and tax checks are complete.</p>
+        </div>
+        <div class="goal"><strong>€10,000</strong><span>public campaign target</span></div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="section-label">04 / Your decision</div>
+        <h2>Would you give €1?</h2>
+        <p class="lead">The experiment is being prepared. For now, you can share the question. Payment participation is not yet available.</p>
+        <button class="button" type="button" id="share">Share the experiment</button>
+        <div class="small-links" style="justify-content:center; flex-wrap:wrap; margin-top:22px">
+          <a class="button" style="background:#252525;color:#fff;border:1px solid #555" id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="button" style="background:#252525;color:#fff;border:1px solid #555" id="facebook" target="_blank" rel="noopener">Facebook</a>
+          <a class="button" style="background:#252525;color:#fff;border:1px solid #555" id="xshare" target="_blank" rel="noopener">X</a>
+          <button class="button" style="background:#252525;color:#fff;border:1px solid #555" type="button" id="copylink">Copy link</button>
+        </div>
+        <div class="note" id="share-note" aria-live="polite">Social sharing will use this page's public URL after deployment. Payments are not active.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="year"></span> THE €1 EXPERIMENT</div>
+      <div class="small-links">
+        <a href="#transparency">Transparency</a>
+        <a href="#transparency">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const shareText = 'Would you give €1 to a stranger? Discover THE €1 EXPERIMENT.';
+    const currentUrl = window.location.href;
+    document.getElementById('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + currentUrl);
+    document.getElementById('facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(currentUrl);
+    document.getElementById('xshare').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(currentUrl);
+    document.getElementById('copylink').addEventListener('click', async () => {
+      const note = document.getElementById('share-note');
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        note.textContent = 'Website link copied.';
+      } catch (e) {
+        note.textContent = 'Copy is unavailable in this local preview. It will work on the published HTTPS website.';
+      }
+    });
+    document.getElementById('share').addEventListener('click', async () => {
+      const data = { title: 'THE €1 EXPERIMENT', text: 'Would you give €1 to a stranger? Discover the experiment.', url: window.location.href };
+      const note = document.getElementById('share-note');
+      try {
+        if (navigator.share) {
+          await navigator.share(data);
+          note.textContent = 'Thanks for sharing the experiment.';
+        } else if (navigator.clipboard && window.location.protocol !== 'file:') {
+          await navigator.clipboard.writeText(data.text + ' ' + data.url);
+          note.textContent = 'Full message and website link copied.';
+        } else {
+          note.textContent = 'Once this page is published, use the social buttons below to share its public link.';
+        }
+      } catch (e) {
+        note.textContent = 'No problem. You can copy the website address from your browser.';
+      }
+    });
+  </script>
+</body>
+</html>
